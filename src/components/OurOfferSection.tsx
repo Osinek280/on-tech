@@ -13,10 +13,7 @@ const services = ["Sprzedaż", "Doradztwo"];
 
 export function OurOfferSection() {
   return (
-    <section
-      className="py-16 bg-white"
-      aria-labelledby="our-offer-title"
-    >
+    <section className="py-16 bg-white" aria-labelledby="our-offer-title">
       <div className="mx-auto max-w-7xl px-6">
         <motion.h2
           id="our-offer-title"
@@ -122,7 +119,7 @@ export function OurOfferSection() {
               </div>
 
               {/* Aluron Logo */}
-              <div className="flex justify-center items-center pt-6 border-t border-white/20 mt-auto">
+              {/* <div className="flex justify-center items-center pt-6 border-t border-white/20 mt-auto">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   width="120"
@@ -156,7 +153,7 @@ export function OurOfferSection() {
                     </clipPath>
                   </defs>
                 </svg>
-              </div>
+              </div> */}
             </div>
           </motion.div>
         </div>

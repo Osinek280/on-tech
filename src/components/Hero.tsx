@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Button } from "./ui/button";
+import { Link } from "react-router-dom";
 
 export function Hero() {
   return (
@@ -49,19 +50,10 @@ export function Hero() {
             transition={{ duration: 0.5, delay: 0.3 }}
             className="mt-8 flex flex-wrap gap-4"
           >
-            <a
-              href="#oferta"
-              onClick={(e) => {
-                e.preventDefault();
-                const target = document.querySelector("#oferta");
-                if (target) {
-                  target.scrollIntoView({ behavior: "smooth", block: "start" });
-                }
-              }}
-            >
+            <Link to="/nasza-oferta/parapety-aluminiowe">
               <Button
                 size="lg"
-                className="group gap-2"
+                className="group gap-2 cursor-pointer"
                 aria-label="Sprawdź ofertę parapetów"
               >
                 Sprawdź ofertę
@@ -70,7 +62,7 @@ export function Hero() {
                   aria-hidden
                 />
               </Button>
-            </a>
+            </Link>
           </motion.div>
         </div>
       </div>

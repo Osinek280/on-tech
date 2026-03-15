@@ -1,0 +1,11 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  # Nie przekierowuj samego index.html
+  RewriteRule ^index\.html$ - [L]
+  # Jeśli to istniejący plik lub katalog - serwuj normalnie
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  # Wszystko inne → index.html (SPA przejmuje routing)
+  RewriteRule . /index.html [L]
+</IfModule>
