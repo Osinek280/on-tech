@@ -3,10 +3,6 @@ import { motion } from "framer-motion";
 import { Phone, Mail, MapPin } from "lucide-react";
 import { Button } from "./ui/button";
 
-const FORMSPREE_FORM_ID = import.meta.env.VITE_FORMSPREE_FORM_ID as
-  | string
-  | undefined;
-
 export function ContactSection() {
   const [status, setStatus] = useState<
     "idle" | "sending" | "success" | "error"

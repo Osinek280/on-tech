@@ -1,18 +1,22 @@
-import { AboutSection } from "../components/AboutSection";
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import { ContactSection } from "../components/ContactSection";
-import { CTASection } from "../components/CTASection";
-import { FAQSection } from "../components/FAQSection";
 import { Footer } from "../components/Footer";
 import { Header } from "../components/Header";
 import { Hero } from "../components/Hero";
-import { OfferSection } from "../components/OfferSection";
 import { OurOfferSection } from "../components/OurOfferSection";
-import { ProcessSection } from "../components/ProcessSection";
-import { RealizationsSection } from "../components/RealizationsSection";
-import { USPSection } from "../components/USPSection";
 import { WhyChooseUs } from "../components/WhyChooseUs";
 
 export function HomePage() {
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.hash === "#kontakt") {
+      const el = document.querySelector("#kontakt");
+      el?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [location.pathname, location.hash]);
+
   return (
     <>
       <Header />

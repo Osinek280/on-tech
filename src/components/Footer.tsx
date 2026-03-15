@@ -1,11 +1,11 @@
+import { Link, useLocation } from "react-router-dom";
 import { Phone, Mail, MapPin, Facebook } from "lucide-react";
 
 const footerLinks = [
-  { href: "#", label: "Strona główna" },
-  { href: "#oferta", label: "Parapety aluminiowe" },
-  // { href: "#realizacje", label: "Realizacje" },
-  { href: "#o-firmie", label: "O firmie" },
-  { href: "#kontakt", label: "Kontakt" },
+  { to: "/", label: "Strona główna" },
+  { to: "/nasza-oferta/parapety-aluminiowe", label: "Parapety aluminiowe" },
+  { to: "/o-firmie", label: "O firmie" },
+  { to: "/", hash: "#kontakt", label: "Kontakt" },
 ];
 
 const socialLinks = [
@@ -19,18 +19,28 @@ const socialLinks = [
 ];
 
 export function Footer() {
+  const location = useLocation();
+
+  function handleNavClick(to: string, hash?: string) {
+    if (hash && location.pathname === to) {
+      const el = document.querySelector(hash);
+      el?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
   return (
     <footer className="bg-slate-900 text-slate-300" role="contentinfo">
       <div className="mx-auto max-w-7xl px-6 py-16">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
           {/* Logo & short info */}
           <div className="lg:col-span-1">
-            <a
-              href="#"
+            <Link
+              to="/"
               className="text-xl font-bold text-white tracking-tight inline-block mb-4"
-              onClick={(e) => {
-                e.preventDefault();
-                window.scrollTo({ top: 0, behavior: "smooth" });
+              onClick={() => {
+                if (location.pathname === "/") {
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }
               }}
             >
               <div className="flex items-center gap-3">
@@ -64,7 +74,7 @@ export function Footer() {
                 </div>
               </div>
               {/* Parapety<span className="text-slate-400">Premium</span> */}
-            </a>
+            </Link>
             <p className="text-slate-400 text-sm leading-relaxed">
               Parapety zewnętrzne aluminiowe <br /> nowoczesne rozwiązania dla
               Twojego domu.
@@ -76,25 +86,14 @@ export function Footer() {
             <h3 className="font-semibold text-white mb-4">Nawigacja</h3>
             <ul className="space-y-3" role="list">
               {footerLinks.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
+                <li key={link.to + (link.hash ?? "")}>
+                  <Link
+                    to={link.hash ? `${link.to}${link.hash}` : link.to}
                     className="text-slate-400 hover:text-white transition-colors"
-                    onClick={(e) => {
-                      if (link.href.startsWith("#")) {
-                        e.preventDefault();
-                        const target = document.querySelector(link.href);
-                        if (target) {
-                          target.scrollIntoView({
-                            behavior: "smooth",
-                            block: "start",
-                          });
-                        }
-                      }
-                    }}
+                    onClick={() => handleNavClick(link.to, link.hash)}
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

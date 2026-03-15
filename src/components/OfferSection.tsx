@@ -2,28 +2,28 @@ import { motion } from "framer-motion";
 
 const classicFeatures = [
   {
-    icon: "/public/classicicon.svg",
+    icon: "/classicicon.svg",
     alt: "Kanciasty kształt profili aluminiowych",
     label: "Kanciasty kształt profili aluminiowych",
   },
   {
-    icon: "/public/tickness.svg",
+    icon: "/tickness.svg",
     alt: "Średnia grubość parapetów wynosząca ok. 2 mm",
     label: "Średnia grubość parapetów wynosząca ok. 2 mm",
   },
   {
-    icon: "/public/meter.svg",
+    icon: "/meter.svg",
     alt: "Zróżnicowane szerokości parapetów od 50 do 380 mm",
     label: "Zróżnicowane szerokości parapetów od 50 do 380 mm",
   },
   {
-    icon: "/public/speaker.svg",
+    icon: "/speaker.svg",
     alt: "Ekstrudowane aluminium zapewniające komfort akustyczny",
     label:
       "Ekstrudowane aluminium zapewniające komfort akustyczny wewnątrz pomieszczenia",
   },
   {
-    icon: "/public/fire.svg",
+    icon: "/fire.svg",
     alt: "Możliwość spawania parapetów pod różnym kątem",
     label: "Możliwość spawania parapetów pod różnym kątem",
   },
@@ -31,28 +31,28 @@ const classicFeatures = [
 
 const softlineFeatures = [
   {
-    icon: "/public/softicon.svg",
+    icon: "/softicon.svg",
     alt: "Zaokrąglony kształt profili aluminiowych",
     label: "Zaokrąglony kształt profili aluminiowych",
   },
   {
-    icon: "/public/tickness.svg",
+    icon: "/tickness.svg",
     alt: "Średnia grubość parapetów wynosząca ok. 2 mm",
     label: "Średnia grubość parapetów wynosząca ok. 2 mm",
   },
   {
-    icon: "/public/meter.svg",
+    icon: "/meter.svg",
     alt: "Zróżnicowane szerokości parapetów od 150 do 300 mm",
     label: "Zróżnicowane szerokości parapetów od 150 do 300 mm",
   },
   {
-    icon: "/public/speaker.svg",
+    icon: "/speaker.svg",
     alt: "Ekstrudowane aluminium zapewniające komfort akustyczny",
     label:
       "Ekstrudowane aluminium zapewniające komfort akustyczny wewnątrz pomieszczenia",
   },
   {
-    icon: "/public/fire.svg",
+    icon: "/fire.svg",
     alt: "Możliwość spawania parapetów pod różnym kątem",
     label: "Możliwość spawania parapetów pod różnym kątem",
   },
@@ -133,9 +133,9 @@ export function OfferSection() {
           title="Classic"
           features={classicFeatures}
           images={[
-            { src: "/public/class.png", alt: "Classic parapet - widok" },
+            { src: "/class.png", alt: "Classic parapet - widok" },
             {
-              src: "/public/class-raw.png",
+              src: "/class-raw.png",
               alt: "Classic parapet - przekrój",
             },
           ]}
@@ -145,9 +145,9 @@ export function OfferSection() {
           title="Softline"
           features={softlineFeatures}
           images={[
-            { src: "/public/soft.png", alt: "Softline parapet - widok" },
+            { src: "/soft.png", alt: "Softline parapet - widok" },
             {
-              src: "/public/soft-raw.png",
+              src: "/soft-raw.png",
               alt: "Softline parapet - przekrój",
             },
           ]}
