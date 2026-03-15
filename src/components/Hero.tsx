@@ -71,24 +71,6 @@ export function Hero() {
                 />
               </Button>
             </a>
-            <a
-              href="#realizacje"
-              onClick={(e) => {
-                e.preventDefault();
-                const target = document.querySelector("#realizacje");
-                if (target) {
-                  target.scrollIntoView({ behavior: "smooth", block: "start" });
-                }
-              }}
-            >
-              {/* <Button
-                variant="outline"
-                size="lg"
-                className="border-white/50 text-white hover:bg-white/10 hover:border-white/70"
-              >
-                Zobacz realizacje
-              </Button> */}
-            </a>
           </motion.div>
         </div>
       </div>

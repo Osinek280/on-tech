@@ -3,23 +3,24 @@ import { Phone, Mail, MapPin, Facebook } from "lucide-react";
 const footerLinks = [
   { href: "#", label: "Strona główna" },
   { href: "#oferta", label: "Parapety aluminiowe" },
-  { href: "#realizacje", label: "Realizacje" },
+  // { href: "#realizacje", label: "Realizacje" },
   { href: "#o-firmie", label: "O firmie" },
   { href: "#kontakt", label: "Kontakt" },
 ];
 
 const socialLinks = [
-  { href: "https://www.facebook.com/profile.php?id=61556478644334", icon: Facebook, label: "Facebook" },
+  {
+    href: "https://www.facebook.com/profile.php?id=61556478644334",
+    icon: Facebook,
+    label: "Facebook",
+  },
   // { href: "#", icon: Instagram, label: "Instagram" },
   // { href: "#", icon: Linkedin, label: "LinkedIn" },
 ];
 
 export function Footer() {
   return (
-    <footer
-      className="bg-slate-900 text-slate-300"
-      role="contentinfo"
-    >
+    <footer className="bg-slate-900 text-slate-300" role="contentinfo">
       <div className="mx-auto max-w-7xl px-6 py-16">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
           {/* Logo & short info */}
@@ -29,7 +30,7 @@ export function Footer() {
               className="text-xl font-bold text-white tracking-tight inline-block mb-4"
               onClick={(e) => {
                 e.preventDefault();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                window.scrollTo({ top: 0, behavior: "smooth" });
               }}
             >
               <div className="flex items-center gap-3">
@@ -37,18 +38,16 @@ export function Footer() {
                   src="/path3.svg"
                   alt="Logo ON-TECH"
                   className="h-10 w-auto"
-
-
                 />
 
                 <div className="flex flex-col leading-none">
                   <span
                     className="text-3xl font-extrabold tracking-wide transition-colors duration-700 ease-out"
-                  // style={{
-                  //   color: scrollThreshold < 0.5
-                  //     ? `rgba(255, 255, 255, ${1 - scrollThreshold * 0.4})`
-                  //     : `rgba(30, 58, 95, ${0.5 + (scrollThreshold - 0.5) * 0.5})`
-                  // }}
+                    // style={{
+                    //   color: scrollThreshold < 0.5
+                    //     ? `rgba(255, 255, 255, ${1 - scrollThreshold * 0.4})`
+                    //     : `rgba(30, 58, 95, ${0.5 + (scrollThreshold - 0.5) * 0.5})`
+                    // }}
                   >
                     ON-TECH
                   </span>
@@ -67,7 +66,8 @@ export function Footer() {
               {/* Parapety<span className="text-slate-400">Premium</span> */}
             </a>
             <p className="text-slate-400 text-sm leading-relaxed">
-              Parapety zewnętrzne aluminiowe <br /> nowoczesne rozwiązania dla Twojego domu.
+              Parapety zewnętrzne aluminiowe <br /> nowoczesne rozwiązania dla
+              Twojego domu.
             </p>
           </div>
 
@@ -81,11 +81,14 @@ export function Footer() {
                     href={link.href}
                     className="text-slate-400 hover:text-white transition-colors"
                     onClick={(e) => {
-                      if (link.href.startsWith('#')) {
+                      if (link.href.startsWith("#")) {
                         e.preventDefault();
                         const target = document.querySelector(link.href);
                         if (target) {
-                          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                          target.scrollIntoView({
+                            behavior: "smooth",
+                            block: "start",
+                          });
                         }
                       }
                     }}
@@ -145,7 +148,8 @@ export function Footer() {
         </div>
 
         <div className="mt-12 pt-8 border-t border-slate-800 text-center text-slate-500 text-sm">
-          © {new Date().getFullYear()} Parapety Premium. Wszystkie prawa zastrzeżone.
+          © {new Date().getFullYear()} Parapety Premium. Wszystkie prawa
+          zastrzeżone.
         </div>
       </div>
     </footer>

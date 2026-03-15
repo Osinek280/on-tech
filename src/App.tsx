@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { HomePage } from "./pages/HomePage";
 import { AluminumSillsPage } from "./pages/AluminumSillsPage";
+import { AboutPage } from "./pages/AboutPage";
 
 function App() {
   return (
@@ -11,6 +12,7 @@ function App() {
           path="/nasza-oferta/parapety-aluminiowe"
           element={<AluminumSillsPage />}
         />
+        <Route path="/o-firmie" element={<AboutPage />} />
       </Routes>
     </BrowserRouter>
   );

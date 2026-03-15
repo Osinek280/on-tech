@@ -3,17 +3,48 @@ import { motion } from "framer-motion";
 import { Phone, Mail, MapPin } from "lucide-react";
 import { Button } from "./ui/button";
 
+const FORMSPREE_FORM_ID = import.meta.env.VITE_FORMSPREE_FORM_ID as
+  | string
+  | undefined;
+
 export function ContactSection() {
   const [status, setStatus] = useState<
     "idle" | "sending" | "success" | "error"
   >("idle");
+  const [errorMessage, setErrorMessage] = useState<string>("");
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+
     setStatus("sending");
-    // Symulacja wysyłki — w produkcji podłącz backend
-    await new Promise((r) => setTimeout(r, 1500));
-    setStatus("success");
+    setErrorMessage("");
+
+    try {
+      const res = await fetch(`https://formspree.io/f/mgonlzpl`, {
+        method: "POST",
+        body: formData,
+        headers: { Accept: "application/json" },
+      });
+
+      const data = await res.json();
+
+      if (res.ok && !data.error) {
+        setStatus("success");
+        form.reset();
+      } else {
+        setStatus("error");
+        setErrorMessage(
+          data.error?.message ||
+            "Wysyłanie nie powiodło się. Spróbuj ponownie.",
+        );
+      }
+    } catch {
+      setStatus("error");
+      setErrorMessage("Błąd połączenia. Sprawdź internet i spróbuj ponownie.");
+    }
   }
 
   return (
@@ -166,6 +197,22 @@ export function ContactSection() {
                 aria-required="true"
               />
             </div>
+            {status === "error" && errorMessage && (
+              <p
+                className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-xl px-4 py-3"
+                role="alert"
+              >
+                {errorMessage}
+              </p>
+            )}
+            {status === "success" && (
+              <p
+                className="text-sm text-green-700 bg-green-50 border border-green-200 rounded-xl px-4 py-3"
+                role="status"
+              >
+                Wiadomość została wysłana. Odpowiemy najszybciej jak to możliwe.
+              </p>
+            )}
             <Button
               type="submit"
               size="lg"

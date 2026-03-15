@@ -6,9 +6,13 @@ import { Button } from "./ui/button";
 
 const navLinks = [
   { href: "/", label: "Strona główna", isRoute: true },
-  { href: "/nasza-oferta/parapety-aluminiowe", label: "Parapety aluminiowe", isRoute: true },
-  { href: "#realizacje", label: "Realizacje", isRoute: false },
-  { href: "#o-firmie", label: "O firmie", isRoute: false },
+  {
+    href: "/nasza-oferta/parapety-aluminiowe",
+    label: "Parapety aluminiowe",
+    isRoute: true,
+  },
+  // { href: "#realizacje", label: "Realizacje", isRoute: false },
+  { href: "/o-firmie", label: "O firmie", isRoute: true },
   { href: "#kontakt", label: "Kontakt", isRoute: false },
 ];
 
@@ -19,12 +23,31 @@ export function Header() {
 
   const isHomePage = location.pathname === "/";
 
+  // Przy zmianie podstrony: przewiń na górę, zamknij menu mobilne, zsynchronizuj styl headera
   useEffect(() => {
-    if (!isHomePage) {
-      // Na innych stronach ustawiamy scrollThreshold na maksimum
+    window.scrollTo(0, 0);
+    setMobileOpen(false);
+    if (location.pathname === "/") {
+      setScrollY(window.scrollY);
+    } else {
       setScrollY(250);
-      return;
     }
+  }, [location.pathname]);
+
+  // Blokada przewijania body gdy menu mobilne jest otwarte
+  useEffect(() => {
+    if (mobileOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
+
+  useEffect(() => {
+    if (!isHomePage) return;
 
     const handleScroll = () => {
       setScrollY(window.scrollY);
@@ -45,18 +68,19 @@ export function Header() {
     <header
       className="fixed top-0 left-0 right-0 z-50 transition-all duration-700 ease-out"
       style={{
-        boxShadow: scrollThreshold > 0.3 
-          ? `0 10px 15px -3px rgba(0, 0, 0, ${0.1 * scrollThreshold}), 0 4px 6px -2px rgba(0, 0, 0, ${0.05 * scrollThreshold})`
-          : "none"
+        boxShadow:
+          scrollThreshold > 0.3
+            ? `0 10px 15px -3px rgba(0, 0, 0, ${0.1 * scrollThreshold}), 0 4px 6px -2px rgba(0, 0, 0, ${0.05 * scrollThreshold})`
+            : "none",
       }}
       role="banner"
     >
       <nav
-        className="w-full flex items-center justify-between px-6 md:px-12 py-4 transition-all duration-700 ease-out"
+        className="w-full flex items-center justify-between px-4 sm:px-6 md:px-12 py-3 sm:py-4 min-h-[56px] md:min-h-[64px] transition-all duration-700 ease-out"
         style={{
           backdropFilter: `blur(${8 + scrollThreshold * 12}px)`,
           backgroundColor: `rgba(255, 255, 255, ${0.1 + scrollThreshold * 0.85})`,
-          borderBottomColor: `rgba(${scrollThreshold > 0.5 ? '226, 232, 240' : '255, 255, 255'}, ${0.2 + scrollThreshold * 0.6})`,
+          borderBottomColor: `rgba(${scrollThreshold > 0.5 ? "226, 232, 240" : "255, 255, 255"}, ${0.2 + scrollThreshold * 0.6})`,
         }}
         aria-label="Główne menu nawigacji"
       >
@@ -65,25 +89,23 @@ export function Header() {
           className="transition-colors duration-500"
           aria-label="Strona główna - Parapety Aluminiowe"
           onClick={() => {
+            setMobileOpen(false);
             if (location.pathname === "/") {
               window.scrollTo({ top: 0, behavior: "smooth" });
             }
           }}
         >
           <div className="flex items-center gap-3">
-            <img
-              src="/path3.svg"
-              alt="Logo ON-TECH"
-              className="h-10 w-auto"
-            />
+            <img src="/path3.svg" alt="Logo ON-TECH" className="h-10 w-auto" />
 
             <div className="flex flex-col leading-none">
               <span
                 className="text-3xl font-extrabold tracking-wide transition-colors duration-700 ease-out"
                 style={{
-                  color: scrollThreshold < 0.5
-                    ? `rgba(255, 255, 255, ${1 - scrollThreshold * 0.4})`
-                    : `rgba(30, 58, 95, ${0.5 + (scrollThreshold - 0.5) * 0.5})`
+                  color:
+                    scrollThreshold < 0.5
+                      ? `rgba(255, 255, 255, ${1 - scrollThreshold * 0.4})`
+                      : `rgba(30, 58, 95, ${0.5 + (scrollThreshold - 0.5) * 0.5})`,
                 }}
               >
                 ON-TECH
@@ -91,9 +113,10 @@ export function Header() {
               <p
                 className="text-xs uppercase tracking-wider transition-colors duration-700 ease-out"
                 style={{
-                  color: scrollThreshold < 0.5
-                    ? `rgba(255, 255, 255, ${0.8 - scrollThreshold * 0.4})`
-                    : `rgba(107, 114, 128, ${0.3 + (scrollThreshold - 0.5) * 0.7})`
+                  color:
+                    scrollThreshold < 0.5
+                      ? `rgba(255, 255, 255, ${0.8 - scrollThreshold * 0.4})`
+                      : `rgba(107, 114, 128, ${0.3 + (scrollThreshold - 0.5) * 0.7})`,
                 }}
               >
                 parapety aluminiowe • aluron
@@ -111,9 +134,10 @@ export function Header() {
                 to={link.href}
                 className="transition-colors text-sm font-medium duration-700 ease-out hover:opacity-80"
                 style={{
-                  color: scrollThreshold > 0.5
-                    ? `rgba(${71 + (scrollThreshold - 0.5) * 100}, ${85 + (scrollThreshold - 0.5) * 100}, ${105 + (scrollThreshold - 0.5) * 100}, ${0.6 + scrollThreshold * 0.4})`
-                    : `rgba(255, 255, 255, ${0.9 - scrollThreshold * 0.3})`
+                  color:
+                    scrollThreshold > 0.5
+                      ? `rgba(${71 + (scrollThreshold - 0.5) * 100}, ${85 + (scrollThreshold - 0.5) * 100}, ${105 + (scrollThreshold - 0.5) * 100}, ${0.6 + scrollThreshold * 0.4})`
+                      : `rgba(255, 255, 255, ${0.9 - scrollThreshold * 0.3})`,
                 }}
               >
                 {link.label}
@@ -124,9 +148,10 @@ export function Header() {
                 href={link.href}
                 className="transition-colors text-sm font-medium duration-700 ease-out hover:opacity-80"
                 style={{
-                  color: scrollThreshold > 0.5
-                    ? `rgba(${71 + (scrollThreshold - 0.5) * 100}, ${85 + (scrollThreshold - 0.5) * 100}, ${105 + (scrollThreshold - 0.5) * 100}, ${0.6 + scrollThreshold * 0.4})`
-                    : `rgba(255, 255, 255, ${0.9 - scrollThreshold * 0.3})`
+                  color:
+                    scrollThreshold > 0.5
+                      ? `rgba(${71 + (scrollThreshold - 0.5) * 100}, ${85 + (scrollThreshold - 0.5) * 100}, ${105 + (scrollThreshold - 0.5) * 100}, ${0.6 + scrollThreshold * 0.4})`
+                      : `rgba(255, 255, 255, ${0.9 - scrollThreshold * 0.3})`,
                 }}
                 onClick={(e) => {
                   if (link.href.startsWith("#")) {
@@ -143,7 +168,7 @@ export function Header() {
               >
                 {link.label}
               </a>
-            )
+            ),
           )}
           <a
             href="#kontakt"
@@ -179,9 +204,10 @@ export function Header() {
           type="button"
           className="md:hidden p-2 transition-colors duration-700 ease-out"
           style={{
-            color: scrollThreshold > 0.5
-              ? `rgba(51, 65, 85, ${0.7 + scrollThreshold * 0.3})`
-              : `rgba(255, 255, 255, ${1 - scrollThreshold * 0.3})`
+            color:
+              scrollThreshold > 0.5
+                ? `rgba(51, 65, 85, ${0.7 + scrollThreshold * 0.3})`
+                : `rgba(255, 255, 255, ${1 - scrollThreshold * 0.3})`,
           }}
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-expanded={mobileOpen}
@@ -198,24 +224,20 @@ export function Header() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden backdrop-blur-xl border-b transition-all duration-700 ease-out"
+            transition={{ duration: 0.25 }}
+            className="md:hidden backdrop-blur-xl border-b overflow-y-auto max-h-[calc(100vh-56px)] transition-all duration-700 ease-out"
             style={{
-              backgroundColor: `rgba(255, 255, 255, ${0.1 + scrollThreshold * 0.85})`,
-              borderBottomColor: `rgba(${scrollThreshold > 0.5 ? '226, 232, 240' : '255, 255, 255'}, ${0.2 + scrollThreshold * 0.6})`,
+              backgroundColor: `rgba(255, 255, 255, ${0.98})`,
+              borderBottomColor: `rgba(226, 232, 240, 0.8)`,
             }}
           >
-            <div className="flex flex-col px-6 py-4 gap-4">
+            <div className="flex flex-col px-4 sm:px-6 py-4 gap-1">
               {navLinks.map((link) =>
                 link.isRoute ? (
                   <Link
                     key={link.href}
                     to={link.href}
-                    className="py-2 font-medium transition-colors duration-700 ease-out"
-                    style={{
-                      color: scrollThreshold > 0.5
-                        ? `rgba(${71 + (scrollThreshold - 0.5) * 100}, ${85 + (scrollThreshold - 0.5) * 100}, ${105 + (scrollThreshold - 0.5) * 100}, ${0.6 + scrollThreshold * 0.4})`
-                        : `rgba(255, 255, 255, ${0.9 - scrollThreshold * 0.3})`
-                    }}
+                    className="py-3 font-medium text-slate-800 hover:text-[#0D4E9B] transition-colors"
                     onClick={() => setMobileOpen(false)}
                   >
                     {link.label}
@@ -224,12 +246,7 @@ export function Header() {
                   <a
                     key={link.href}
                     href={link.href}
-                    className="py-2 font-medium transition-colors duration-700 ease-out"
-                    style={{
-                      color: scrollThreshold > 0.5
-                        ? `rgba(${71 + (scrollThreshold - 0.5) * 100}, ${85 + (scrollThreshold - 0.5) * 100}, ${105 + (scrollThreshold - 0.5) * 100}, ${0.6 + scrollThreshold * 0.4})`
-                        : `rgba(255, 255, 255, ${0.9 - scrollThreshold * 0.3})`
-                    }}
+                    className="py-3 font-medium text-slate-800 hover:text-[#0D4E9B] transition-colors"
                     onClick={(e) => {
                       setMobileOpen(false);
                       if (link.href.startsWith("#")) {
@@ -246,7 +263,7 @@ export function Header() {
                   >
                     {link.label}
                   </a>
-                )
+                ),
               )}
               <a
                 href="#kontakt"

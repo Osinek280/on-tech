@@ -3,6 +3,7 @@ import { Check } from "lucide-react";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 import { OfferSection } from "../components/OfferSection";
+import { ContactSection } from "../components/ContactSection";
 
 const productFeatures = [
   "Odporne na warunki atmosferyczne",
@@ -495,6 +496,7 @@ export function AluminumSillsPage() {
             </motion.div>
           </div>
         </section>
+        <ContactSection />
       </main>
       <Footer />
     </>
