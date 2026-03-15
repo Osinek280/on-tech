@@ -27,7 +27,12 @@ function AluronIcon() {
       </g>
       <defs>
         <clipPath id="clip0_2046_28469">
-          <rect width="145" height="40" fill="currentColor" transform="translate(0.5)" />
+          <rect
+            width="145"
+            height="40"
+            fill="currentColor"
+            transform="translate(0.5)"
+          />
         </clipPath>
       </defs>
     </svg>

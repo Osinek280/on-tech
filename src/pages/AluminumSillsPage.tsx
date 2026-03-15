@@ -15,7 +15,7 @@ export function AluminumSillsPage() {
   return (
     <>
       <Header />
-      <main>
+      <main className="pt-24">
         <section className="py-16 bg-white" aria-labelledby="page-title">
           <div className="mx-auto max-w-7xl px-6">
             <motion.h1
@@ -49,8 +49,8 @@ export function AluminumSillsPage() {
                   </h2>
                   <p className="text-white text-lg leading-relaxed">
                     Oferujemy parapety aluminiowe zewnętrzne renomowanej marki
-                    Aluron, które łączą trwałość, nowoczesny wygląd i
-                    odporność na warunki atmosferyczne.
+                    Aluron, które łączą trwałość, nowoczesny wygląd i odporność
+                    na warunki atmosferyczne.
                   </p>
                 </div>
               </motion.div>
@@ -106,11 +106,11 @@ export function AluminumSillsPage() {
                     </h3>
                     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                       <div className="group relative">
-                        <div className="aspect-square w-full overflow-hidden rounded-lg">
+                        <div className="aspect-square w-full overflow-hidden rounded-lg bg-slate-50 flex items-center justify-center">
                           <img
                             src="/lol/1.png"
                             alt="Łącznik kątowy zewnętrzny 90°"
-                            className="h-full w-full object-cover object-center group-hover:opacity-75 transition-opacity duration-300"
+                            className="max-h-full max-w-full object-contain group-hover:opacity-75 transition-opacity duration-300"
                             width="400"
                             height="400"
                           />
@@ -118,7 +118,10 @@ export function AluminumSillsPage() {
                         <div className="mt-4 flex justify-between">
                           <div>
                             <h3 className="text-sm font-medium text-slate-900">
-                              <span className="absolute inset-0" aria-hidden="true"></span>
+                              <span
+                                className="absolute inset-0"
+                                aria-hidden="true"
+                              ></span>
                               Łącznik kątowy zewnętrzny 90°
                             </h3>
                             <p className="mt-1 text-sm text-slate-600">
@@ -141,7 +144,10 @@ export function AluminumSillsPage() {
                         <div className="mt-4 flex justify-between">
                           <div>
                             <h3 className="text-sm font-medium text-slate-900">
-                              <span className="absolute inset-0" aria-hidden="true"></span>
+                              <span
+                                className="absolute inset-0"
+                                aria-hidden="true"
+                              ></span>
                               Łącznik kątowy wewnętrzny 90°
                             </h3>
                             <p className="mt-1 text-sm text-slate-600">
@@ -164,7 +170,10 @@ export function AluminumSillsPage() {
                         <div className="mt-4 flex justify-between">
                           <div>
                             <h3 className="text-sm font-medium text-slate-900">
-                              <span className="absolute inset-0" aria-hidden="true"></span>
+                              <span
+                                className="absolute inset-0"
+                                aria-hidden="true"
+                              ></span>
                               Łącznik kątowy zewnętrzny 135°
                             </h3>
                             <p className="mt-1 text-sm text-slate-600">
@@ -187,7 +196,10 @@ export function AluminumSillsPage() {
                         <div className="mt-4 flex justify-between">
                           <div>
                             <h3 className="text-sm font-medium text-slate-900">
-                              <span className="absolute inset-0" aria-hidden="true"></span>
+                              <span
+                                className="absolute inset-0"
+                                aria-hidden="true"
+                              ></span>
                               Łącznik prosty 180°
                             </h3>
                             <p className="mt-1 text-sm text-slate-600">
@@ -218,7 +230,10 @@ export function AluminumSillsPage() {
                         <div className="mt-4 flex justify-between">
                           <div>
                             <h3 className="text-sm font-medium text-slate-900">
-                              <span className="absolute inset-0" aria-hidden="true"></span>
+                              <span
+                                className="absolute inset-0"
+                                aria-hidden="true"
+                              ></span>
                               Zaślepka do tynku
                             </h3>
                             <p className="mt-1 text-sm text-slate-600">
@@ -241,7 +256,10 @@ export function AluminumSillsPage() {
                         <div className="mt-4 flex justify-between">
                           <div>
                             <h3 className="text-sm font-medium text-slate-900">
-                              <span className="absolute inset-0" aria-hidden="true"></span>
+                              <span
+                                className="absolute inset-0"
+                                aria-hidden="true"
+                              ></span>
                               Zaślepka do muru klinkierowego
                             </h3>
                             <p className="mt-1 text-sm text-slate-600">
@@ -276,11 +294,11 @@ export function AluminumSillsPage() {
                     </h3>
                     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                       <div className="group relative">
-                        <div className="aspect-square w-full overflow-hidden rounded-lg">
+                        <div className="aspect-square w-full overflow-hidden rounded-lg bg-slate-50 flex items-center justify-center">
                           <img
                             src="/lol/1.png"
                             alt="Łącznik kątowy zewnętrzny 90°"
-                            className="h-full w-full object-cover object-center group-hover:opacity-75 transition-opacity duration-300"
+                            className="max-h-full max-w-full object-contain group-hover:opacity-75 transition-opacity duration-300"
                             width="400"
                             height="400"
                           />
@@ -288,7 +306,10 @@ export function AluminumSillsPage() {
                         <div className="mt-4 flex justify-between">
                           <div>
                             <h3 className="text-sm font-medium text-slate-900">
-                              <span className="absolute inset-0" aria-hidden="true"></span>
+                              <span
+                                className="absolute inset-0"
+                                aria-hidden="true"
+                              ></span>
                               Łącznik kątowy zewnętrzny 90°
                             </h3>
                             <p className="mt-1 text-sm text-slate-600">
@@ -311,7 +332,10 @@ export function AluminumSillsPage() {
                         <div className="mt-4 flex justify-between">
                           <div>
                             <h3 className="text-sm font-medium text-slate-900">
-                              <span className="absolute inset-0" aria-hidden="true"></span>
+                              <span
+                                className="absolute inset-0"
+                                aria-hidden="true"
+                              ></span>
                               Łącznik kątowy wewnętrzny 90°
                             </h3>
                             <p className="mt-1 text-sm text-slate-600">
@@ -334,7 +358,10 @@ export function AluminumSillsPage() {
                         <div className="mt-4 flex justify-between">
                           <div>
                             <h3 className="text-sm font-medium text-slate-900">
-                              <span className="absolute inset-0" aria-hidden="true"></span>
+                              <span
+                                className="absolute inset-0"
+                                aria-hidden="true"
+                              ></span>
                               Łącznik kątowy zewnętrzny 135°
                             </h3>
                             <p className="mt-1 text-sm text-slate-600">
@@ -357,7 +384,10 @@ export function AluminumSillsPage() {
                         <div className="mt-4 flex justify-between">
                           <div>
                             <h3 className="text-sm font-medium text-slate-900">
-                              <span className="absolute inset-0" aria-hidden="true"></span>
+                              <span
+                                className="absolute inset-0"
+                                aria-hidden="true"
+                              ></span>
                               Łącznik prosty 180°
                             </h3>
                             <p className="mt-1 text-sm text-slate-600">
@@ -388,7 +418,10 @@ export function AluminumSillsPage() {
                         <div className="mt-4 flex justify-between">
                           <div>
                             <h3 className="text-sm font-medium text-slate-900">
-                              <span className="absolute inset-0" aria-hidden="true"></span>
+                              <span
+                                className="absolute inset-0"
+                                aria-hidden="true"
+                              ></span>
                               Zaślepka do tynku
                             </h3>
                             <p className="mt-1 text-sm text-slate-600">
@@ -411,7 +444,10 @@ export function AluminumSillsPage() {
                         <div className="mt-4 flex justify-between">
                           <div>
                             <h3 className="text-sm font-medium text-slate-900">
-                              <span className="absolute inset-0" aria-hidden="true"></span>
+                              <span
+                                className="absolute inset-0"
+                                aria-hidden="true"
+                              ></span>
                               Zaślepka do muru klinkierowego
                             </h3>
                             <p className="mt-1 text-sm text-slate-600">
