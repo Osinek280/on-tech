@@ -12,6 +12,124 @@ const productFeatures = [
   "Systemy Aluron",
 ];
 
+// Wspólna definicja akcesoriów. Classic używa obraz, Softline – obrazS (jeśli podany).
+const łaczniki = [
+  { nazwa: "Łącznik kątowy zewnętrzny 90°", obraz: "/lol/1.png", obrazS: "/lol/2.png", suffix: "/Z/90S" },
+  { nazwa: "Łącznik kątowy wewnętrzny 90°", obraz: "/lol/3.png", obrazS: "/lol/4.png", suffix: "/W/90S" },
+  { nazwa: "Łącznik kątowy zewnętrzny 135°", obraz: "/lol/5.png", obrazS: "/lol/6.png", suffix: "/Z/135S" },
+  { nazwa: "Łącznik prosty 180°", obraz: "/lol/7.png", suffix: "" },
+];
+const zaslepki = [
+  { nazwa: "Zaślepka do tynku", obraz: "/lol/18.png", obrazS: "/lol/15.png", infix: "" },
+  { nazwa: "Zaślepka do muru klinkierowego", obraz: "/lol/17.png", obrazS: "/lol/16.png", infix: "F" },
+];
+
+function kodLacznika(literaLinii: "S" | "K", suffix: string) {
+  return `LA${literaLinii}40/XXX${suffix}`;
+}
+function kodZaslepki(literaLinii: "S" | "K", infix: string) {
+  return `ZA${literaLinii}${infix}40/XXX`;
+}
+
+function AkcesoriaSection({
+  title,
+  literaLinii,
+  delay,
+}: {
+  title: string;
+  literaLinii: "S" | "K";
+  delay: number;
+}) {
+  return (
+    <motion.section
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay }}
+      className="bg-white py-16 sm:py-24 mb-16"
+    >
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="text-3xl font-bold tracking-tight text-[#0D4E9B] mb-8">
+          {title}
+        </h2>
+        <div className="space-y-12">
+          <div>
+            <h3 className="text-2xl font-semibold text-[#0D4E9B] mb-6">
+              Łączniki
+            </h3>
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {łaczniki.map((item, index) => (
+                <div key={item.nazwa + item.suffix} className="group relative">
+                  <div
+                    className={
+                      index === 0
+                        ? "aspect-square w-full overflow-hidden rounded-lg bg-slate-50 flex items-center justify-center"
+                        : "aspect-square w-full overflow-hidden rounded-lg"
+                    }
+                  >
+                    <img
+                      src={literaLinii === "S" && "obrazS" in item ? item.obrazS : item.obraz}
+                      alt={item.nazwa}
+                      className={
+                        index === 0
+                          ? "max-h-full max-w-full object-contain group-hover:opacity-75 transition-opacity duration-300"
+                          : "h-full w-full object-cover object-center group-hover:opacity-75 transition-opacity duration-300"
+                      }
+                      width={400}
+                      height={400}
+                    />
+                  </div>
+                  <div className="mt-4 flex justify-between">
+                    <div>
+                      <h3 className="text-sm font-medium text-slate-900">
+                        <span className="absolute inset-0" aria-hidden="true" />
+                        {item.nazwa}
+                      </h3>
+                      <p className="mt-1 text-sm text-slate-600">
+                        ({kodLacznika(literaLinii, item.suffix)})
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div>
+            <h3 className="text-2xl font-semibold text-[#0D4E9B] mb-6">
+              Zaślepki
+            </h3>
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {zaslepki.map((item) => (
+                <div key={item.nazwa + item.infix} className="group relative">
+                  <div className="aspect-square w-full overflow-hidden rounded-lg">
+                    <img
+                      src={literaLinii === "S" && "obrazS" in item ? item.obrazS : item.obraz}
+                      alt={item.nazwa}
+                      className="h-full w-full object-cover object-center group-hover:opacity-75 transition-opacity duration-300"
+                      width={400}
+                      height={400}
+                    />
+                  </div>
+                  <div className="mt-4 flex justify-between">
+                    <div>
+                      <h3 className="text-sm font-medium text-slate-900">
+                        <span className="absolute inset-0" aria-hidden="true" />
+                        {item.nazwa}
+                      </h3>
+                      <p className="mt-1 text-sm text-slate-600">
+                        ({kodZaslepki(literaLinii, item.infix)})
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </motion.section>
+  );
+}
+
 export function AluminumSillsPage() {
   return (
     <>
@@ -87,381 +205,16 @@ export function AluminumSillsPage() {
 
             <OfferSection />
 
-            {/* Akcesoria Softline */}
-            <motion.section
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
-              className="bg-white py-16 sm:py-24 mb-16"
-            >
-              <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-                <h2 className="text-3xl font-bold tracking-tight text-[#0D4E9B] mb-8">
-                  Akcesoria Softline
-                </h2>
-
-                <div className="space-y-12">
-                  {/* ŁĄCZNIKI */}
-                  <div>
-                    <h3 className="text-2xl font-semibold text-[#0D4E9B] mb-6">
-                      Łączniki
-                    </h3>
-                    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                      <div className="group relative">
-                        <div className="aspect-square w-full overflow-hidden rounded-lg bg-slate-50 flex items-center justify-center">
-                          <img
-                            src="/lol/1.png"
-                            alt="Łącznik kątowy zewnętrzny 90°"
-                            className="max-h-full max-w-full object-contain group-hover:opacity-75 transition-opacity duration-300"
-                            width="400"
-                            height="400"
-                          />
-                        </div>
-                        <div className="mt-4 flex justify-between">
-                          <div>
-                            <h3 className="text-sm font-medium text-slate-900">
-                              <span
-                                className="absolute inset-0"
-                                aria-hidden="true"
-                              ></span>
-                              Łącznik kątowy zewnętrzny 90°
-                            </h3>
-                            <p className="mt-1 text-sm text-slate-600">
-                              (LAS40/XXX/Z/90S)
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="group relative">
-                        <div className="aspect-square w-full overflow-hidden rounded-lg">
-                          <img
-                            src="/lol/3.png"
-                            alt="Łącznik kątowy wewnętrzny 90°"
-                            className="h-full w-full object-cover object-center group-hover:opacity-75 transition-opacity duration-300"
-                            width="400"
-                            height="400"
-                          />
-                        </div>
-                        <div className="mt-4 flex justify-between">
-                          <div>
-                            <h3 className="text-sm font-medium text-slate-900">
-                              <span
-                                className="absolute inset-0"
-                                aria-hidden="true"
-                              ></span>
-                              Łącznik kątowy wewnętrzny 90°
-                            </h3>
-                            <p className="mt-1 text-sm text-slate-600">
-                              (LAS40/XXX/W/90S)
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="group relative">
-                        <div className="aspect-square w-full overflow-hidden rounded-lg">
-                          <img
-                            src="/lol/5.png"
-                            alt="Łącznik kątowy zewnętrzny 135°"
-                            className="h-full w-full object-cover object-center group-hover:opacity-75 transition-opacity duration-300"
-                            width="400"
-                            height="400"
-                          />
-                        </div>
-                        <div className="mt-4 flex justify-between">
-                          <div>
-                            <h3 className="text-sm font-medium text-slate-900">
-                              <span
-                                className="absolute inset-0"
-                                aria-hidden="true"
-                              ></span>
-                              Łącznik kątowy zewnętrzny 135°
-                            </h3>
-                            <p className="mt-1 text-sm text-slate-600">
-                              (LAS40/XXX/Z/135S)
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="group relative">
-                        <div className="aspect-square w-full overflow-hidden rounded-lg">
-                          <img
-                            src="/lol/7.png"
-                            alt="Łącznik prosty 180°"
-                            className="h-full w-full object-cover object-center group-hover:opacity-75 transition-opacity duration-300"
-                            width="400"
-                            height="400"
-                          />
-                        </div>
-                        <div className="mt-4 flex justify-between">
-                          <div>
-                            <h3 className="text-sm font-medium text-slate-900">
-                              <span
-                                className="absolute inset-0"
-                                aria-hidden="true"
-                              ></span>
-                              Łącznik prosty 180°
-                            </h3>
-                            <p className="mt-1 text-sm text-slate-600">
-                              (LAS40/XXX)
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* ZAŚLEPKI */}
-                  <div>
-                    <h3 className="text-2xl font-semibold text-[#0D4E9B] mb-6">
-                      Zaślepki
-                    </h3>
-                    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                      <div className="group relative">
-                        <div className="aspect-square w-full overflow-hidden rounded-lg">
-                          <img
-                            src="/lol/18.png"
-                            alt="Zaślepka do tynku"
-                            className="h-full w-full object-cover object-center group-hover:opacity-75 transition-opacity duration-300"
-                            width="400"
-                            height="400"
-                          />
-                        </div>
-                        <div className="mt-4 flex justify-between">
-                          <div>
-                            <h3 className="text-sm font-medium text-slate-900">
-                              <span
-                                className="absolute inset-0"
-                                aria-hidden="true"
-                              ></span>
-                              Zaślepka do tynku
-                            </h3>
-                            <p className="mt-1 text-sm text-slate-600">
-                              (ZAS40/XXX)
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="group relative">
-                        <div className="aspect-square w-full overflow-hidden rounded-lg">
-                          <img
-                            src="/lol/17.png"
-                            alt="Zaślepka do muru klinkierowego"
-                            className="h-full w-full object-cover object-center group-hover:opacity-75 transition-opacity duration-300"
-                            width="400"
-                            height="400"
-                          />
-                        </div>
-                        <div className="mt-4 flex justify-between">
-                          <div>
-                            <h3 className="text-sm font-medium text-slate-900">
-                              <span
-                                className="absolute inset-0"
-                                aria-hidden="true"
-                              ></span>
-                              Zaślepka do muru klinkierowego
-                            </h3>
-                            <p className="mt-1 text-sm text-slate-600">
-                              (ZASF40/XXX)
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </motion.section>
-
-            {/* Akcesoria Classic */}
-            <motion.section
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 }}
-              className="bg-white py-16 sm:py-24 mb-16"
-            >
-              <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-                <h2 className="text-3xl font-bold tracking-tight text-[#0D4E9B] mb-8">
-                  Akcesoria Classic
-                </h2>
-
-                <div className="space-y-12">
-                  {/* ŁĄCZNIKI */}
-                  <div>
-                    <h3 className="text-2xl font-semibold text-[#0D4E9B] mb-6">
-                      Łączniki
-                    </h3>
-                    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                      <div className="group relative">
-                        <div className="aspect-square w-full overflow-hidden rounded-lg bg-slate-50 flex items-center justify-center">
-                          <img
-                            src="/lol/1.png"
-                            alt="Łącznik kątowy zewnętrzny 90°"
-                            className="max-h-full max-w-full object-contain group-hover:opacity-75 transition-opacity duration-300"
-                            width="400"
-                            height="400"
-                          />
-                        </div>
-                        <div className="mt-4 flex justify-between">
-                          <div>
-                            <h3 className="text-sm font-medium text-slate-900">
-                              <span
-                                className="absolute inset-0"
-                                aria-hidden="true"
-                              ></span>
-                              Łącznik kątowy zewnętrzny 90°
-                            </h3>
-                            <p className="mt-1 text-sm text-slate-600">
-                              (LAK40/XXX/Z/90S)
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="group relative">
-                        <div className="aspect-square w-full overflow-hidden rounded-lg">
-                          <img
-                            src="/lol/3.png"
-                            alt="Łącznik kątowy wewnętrzny 90°"
-                            className="h-full w-full object-cover object-center group-hover:opacity-75 transition-opacity duration-300"
-                            width="400"
-                            height="400"
-                          />
-                        </div>
-                        <div className="mt-4 flex justify-between">
-                          <div>
-                            <h3 className="text-sm font-medium text-slate-900">
-                              <span
-                                className="absolute inset-0"
-                                aria-hidden="true"
-                              ></span>
-                              Łącznik kątowy wewnętrzny 90°
-                            </h3>
-                            <p className="mt-1 text-sm text-slate-600">
-                              (LAK40/XXX/W/90S)
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="group relative">
-                        <div className="aspect-square w-full overflow-hidden rounded-lg">
-                          <img
-                            src="/lol/5.png"
-                            alt="Łącznik kątowy zewnętrzny 135°"
-                            className="h-full w-full object-cover object-center group-hover:opacity-75 transition-opacity duration-300"
-                            width="400"
-                            height="400"
-                          />
-                        </div>
-                        <div className="mt-4 flex justify-between">
-                          <div>
-                            <h3 className="text-sm font-medium text-slate-900">
-                              <span
-                                className="absolute inset-0"
-                                aria-hidden="true"
-                              ></span>
-                              Łącznik kątowy zewnętrzny 135°
-                            </h3>
-                            <p className="mt-1 text-sm text-slate-600">
-                              (LAK40/XXX/Z/135S)
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="group relative">
-                        <div className="aspect-square w-full overflow-hidden rounded-lg">
-                          <img
-                            src="/lol/7.png"
-                            alt="Łącznik prosty 180°"
-                            className="h-full w-full object-cover object-center group-hover:opacity-75 transition-opacity duration-300"
-                            width="400"
-                            height="400"
-                          />
-                        </div>
-                        <div className="mt-4 flex justify-between">
-                          <div>
-                            <h3 className="text-sm font-medium text-slate-900">
-                              <span
-                                className="absolute inset-0"
-                                aria-hidden="true"
-                              ></span>
-                              Łącznik prosty 180°
-                            </h3>
-                            <p className="mt-1 text-sm text-slate-600">
-                              (LAK40/XXX)
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* ZAŚLEPKI */}
-                  <div>
-                    <h3 className="text-2xl font-semibold text-[#0D4E9B] mb-6">
-                      Zaślepki
-                    </h3>
-                    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                      <div className="group relative">
-                        <div className="aspect-square w-full overflow-hidden rounded-lg">
-                          <img
-                            src="/lol/18.png"
-                            alt="Zaślepka do tynku"
-                            className="h-full w-full object-cover object-center group-hover:opacity-75 transition-opacity duration-300"
-                            width="400"
-                            height="400"
-                          />
-                        </div>
-                        <div className="mt-4 flex justify-between">
-                          <div>
-                            <h3 className="text-sm font-medium text-slate-900">
-                              <span
-                                className="absolute inset-0"
-                                aria-hidden="true"
-                              ></span>
-                              Zaślepka do tynku
-                            </h3>
-                            <p className="mt-1 text-sm text-slate-600">
-                              (ZAK40/XXX)
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="group relative">
-                        <div className="aspect-square w-full overflow-hidden rounded-lg">
-                          <img
-                            src="/lol/17.png"
-                            alt="Zaślepka do muru klinkierowego"
-                            className="h-full w-full object-cover object-center group-hover:opacity-75 transition-opacity duration-300"
-                            width="400"
-                            height="400"
-                          />
-                        </div>
-                        <div className="mt-4 flex justify-between">
-                          <div>
-                            <h3 className="text-sm font-medium text-slate-900">
-                              <span
-                                className="absolute inset-0"
-                                aria-hidden="true"
-                              ></span>
-                              Zaślepka do muru klinkierowego
-                            </h3>
-                            <p className="mt-1 text-sm text-slate-600">
-                              (ZAKF40/XXX)
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </motion.section>
+            <AkcesoriaSection
+              title="Akcesoria Softline"
+              literaLinii="S"
+              delay={0.5}
+            />
+            <AkcesoriaSection
+              title="Akcesoria Classic"
+              literaLinii="K"
+              delay={0.6}
+            />
 
             <motion.div
               initial={{ opacity: 0, y: 20 }}
